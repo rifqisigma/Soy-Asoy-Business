@@ -4,10 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview",
-    "frames": "node scripts/video-to-frames.mjs"
+  "dev": "vite",
+  "build": "node ./node_modules/typescript/bin/tsc && vite build",
+  "preview": "vite preview",
+  "frames": "node scripts/video-to-frames.mjs"
   },
   "keywords": [],
   "author": "",
