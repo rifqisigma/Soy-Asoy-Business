@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --color-forest: #0F6B2C;
+  --color-leaf: #4CA81F;
+  --color-lime: #9BCB3B;
+  --color-soy-gold: #E5C547;
+  --color-soy-tan: #C9A877;
+  --color-soy-cream: #F5EEDF;
+  --color-roasted-soy: #5B3F26;
+  --color-ink: #14110F;
+  --mode-accent: #0F6B2C;
+  --mode-accent-soft: #9BCB3B;
+}
+
+@theme {
+  --color-forest: #0F6B2C;
+  --color-leaf: #4CA81F;
+  --color-lime: #9BCB3B;
+  --color-soy-gold: #E5C547;
+  --color-soy-tan: #C9A877;
+  --color-soy-cream: #F5EEDF;
+  --color-roasted-soy: #5B3F26;
+  --color-ink: #14110F;
+  --font-display: "Inter Tight", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--color-soy-cream);
+  color: var(--color-ink);
+  scroll-behavior: auto;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.headline-tight {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+}
+
+.kicker-caps {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-soy-gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
