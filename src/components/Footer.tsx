@@ -5,9 +5,10 @@ import { siteContent } from '../content/siteContent';
 interface FooterProps {
   onChangeMode: (m: ModeId) => void;
   onJumpTo: (href: string) => void;
+  onOpenAdmin: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onChangeMode, onJumpTo }) => {
+export const Footer: React.FC<FooterProps> = ({ onChangeMode, onJumpTo, onOpenAdmin }) => {
   return (
     <footer className="relative z-20 bg-ink px-4 pb-24 pt-20 text-soy-cream sm:px-8">
       <div className="mx-auto max-w-7xl">
@@ -68,6 +69,13 @@ export const Footer: React.FC<FooterProps> = ({ onChangeMode, onJumpTo }) => {
             <p className="mt-6 font-semibold text-soy-cream/90">
               {siteContent.footer.copyright}
             </p>
+            <button
+              type="button"
+              onClick={onOpenAdmin}
+              className="mt-5 text-xs font-semibold text-soy-cream/60 underline decoration-soy-cream/30 underline-offset-4 transition-colors hover:text-soy-gold"
+            >
+              Masuk dashboard admin
+            </button>
           </div>
         </div>
       </div>

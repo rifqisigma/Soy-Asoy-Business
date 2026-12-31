@@ -15,6 +15,7 @@ import { PartnershipAndManifesto } from './components/PartnershipAndManifesto';
 import { InnovatorSection } from './components/InnovatorSection';
 import { QuoteModal } from './components/QuoteModal';
 import { Footer } from './components/Footer';
+import { AdminDashboard } from './components/AdminDashboard';
 import { ProductStage25D } from './components/ProductStage25D';
 import { SceneCanvas, SceneStageTarget } from './three/SceneCanvas';
 
@@ -33,7 +34,7 @@ function detectWebGLSupport(): boolean {
   }
 }
 
-export const App: React.FC = () => {
+const ShowcaseApp: React.FC<{ onOpenAdmin: () => void }> = ({ onOpenAdmin }) => {
   const reducedMotion = usePrefersReducedMotion();
   const [variant, setVariant] = useState<VariantId>(siteConfig.defaultVariant);
   const [mode, setMode] = useState<ModeId>(siteConfig.defaultMode);
@@ -397,7 +398,7 @@ export const App: React.FC = () => {
         <InnovatorSection />
       </main>
 
-      <Footer onChangeMode={setMode} onJumpTo={handleJumpTo} />
+      <Footer onChangeMode={setMode} onJumpTo={handleJumpTo} onOpenAdmin={onOpenAdmin} />
 
       <QuoteModal
         isOpen={quoteOpen}
@@ -409,6 +410,34 @@ export const App: React.FC = () => {
       />
     </div>
   );
+};
+
+export const App: React.FC = () => {
+  const [isAdminRoute, setIsAdminRoute] = useState(
+    () => window.location.hash === '#/admin'
+  );
+
+  useEffect(() => {
+    const syncRoute = () => setIsAdminRoute(window.location.hash === '#/admin');
+    window.addEventListener('hashchange', syncRoute);
+    return () => window.removeEventListener('hashchange', syncRoute);
+  }, []);
+
+  const openAdmin = useCallback(() => {
+    window.history.pushState(null, '', '#/admin');
+    setIsAdminRoute(true);
+  }, []);
+
+  const closeAdmin = useCallback(() => {
+    window.history.pushState(null, '', `${window.location.pathname}${window.location.search}`);
+    setIsAdminRoute(false);
+  }, []);
+
+  if (isAdminRoute) {
+    return <AdminDashboard onExit={closeAdmin} />;
+  }
+
+  return <ShowcaseApp onOpenAdmin={openAdmin} />;
 };
 
 export default App;
